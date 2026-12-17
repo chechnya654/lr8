@@ -6,7 +6,6 @@ def sp(n):
 def func(lst):
     j = 0
     for i in  range(len(lst)):
-        print(i,j)
         if lst[i] > 0:
             lst[i], lst[j] = lst[j], lst[i]
             j += 1
