@@ -1,33 +1,26 @@
 import random
 
 
-l=[]
+def replace_zeros_with_negative(lst):
+    for i in range(len(lst)):
+        if lst[i] == 0:
+            lst[i] = random.randint(-100, -1)
 
-def sp(n):
-    return [random.randint(-20,20) for _ in range(n)]
 
-l=sp(int(input("spisok")))
-print(l)
+def replace_even_with_reciprocal(lst):
+    for i in range(len(lst)):
+        if lst[i] != 0 and lst[i] % 2 == 0:
+            lst[i] = 1 / lst[i]
 
-def func1():
-    newl=[]
-    for x in l:
-        if x != 0:
-            newl.append(x)
-        else:
-            newl.append(random.randint(-20,-1))
 
-    return newl
+if __name__ == '__main__':
+    numbers = [4, 0, -3, 7, 0, -6, 5, 10, 0, 2]
 
-def func2():
-    nl=[]
-    for x in l:
-        if x%2==0 and x!=0:
-            nl.append(x*-1)
-        else:
-            nl.append(x)
+    first = numbers.copy()
+    print('Исходный список:', numbers)
+    replace_zeros_with_negative(first)
+    print('4.1. Нули заменены:', first)
 
-    return nl
-
-print(func1())
-print(func2())
+    second = numbers.copy()
+    replace_even_with_reciprocal(second)
+    print('4.2. Четные заменены на обратные:', second)
