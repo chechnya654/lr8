@@ -1,14 +1,19 @@
-def count_and_sum_abs(lst, c):
-    less_than_c = [x for x in lst if x < c]
-    abs_values = [abs(x) for x in lst]
-    return len(less_than_c), sum(abs_values)
+import random
+
+l=[]
+
+def sp(n):
+    return [random.randint(-20,20) for _ in range(n)]
+
+l=sp(int(input("spisok")))
+print(l)
+
+def func1(c):
+    i=[1 for x in l if x<c]
+    u=[abs(x) for x in l]
+
+    return sum(i), sum(u)
 
 
-if __name__ == '__main__':
-    numbers = [3.5, -2.0, 1.5, 0.0, -4.25, 7.0, 2.0, -1.5]
-    print('Список:', numbers)
+print(func1(int(input("element"))))
 
-    c = float(input('Введите число C: '))
-    count, total = count_and_sum_abs(numbers, c)
-    print('1.1. Элементов меньше C:', count)
-    print('1.2. Сумма модулей:', total)
